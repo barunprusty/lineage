@@ -1,8 +1,31 @@
 #include <stdio.h>
 #include "lineage.h"
+#include "utils.h"
 
 int cmd_init(void) {
-    printf("init is not implemented yet\n");
+    int result = make_dir(".lineage");
+    if (result == 1) {
+        printf("Lineage is already initialized here.\n");
+        return 1;
+    }
+    if (result != 0) {
+        printf("Error: could not create .lineage directory.\n");
+        return 1;
+    }
+
+    if (make_dir(".lineage/commits") != 0) {
+        printf("Error: could not create .lineage/commits directory.\n");
+        return 1;
+    }
+
+    FILE *log_file = fopen(".lineage/log.txt", "w");
+    if (log_file == NULL) {
+        printf("Error: could not create .lineage/log.txt.\n");
+        return 1;
+    }
+    fclose(log_file);
+
+    printf("Initialized empty Lineage repository in .lineage/\n");
     return 0;
 }
 
