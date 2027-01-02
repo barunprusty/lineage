@@ -1,10 +1,15 @@
 #ifndef UTILS_H
 #define UTILS_H
 
+#include <stddef.h>
+
 /* Returns 0 on success, 1 if the folder already exists, -1 on error. */
 int make_dir(const char *path);
 
 /* Copies a file in binary chunks. Returns 0 on success, 1 on failure. */
 int copy_file(const char *src_path, const char *dest_path);
+
+/* Fills buffer with local date and time formatted as "YYYY-MM-DD HH:MM". */
+void get_timestamp(char *buffer, size_t size);
 
 #endif

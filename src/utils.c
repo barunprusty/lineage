@@ -1,6 +1,7 @@
 #include <errno.h>
 #include <direct.h>
 #include <stdio.h>
+#include <time.h>
 #include "utils.h"
 
 int make_dir(const char *path) {
@@ -48,4 +49,16 @@ int copy_file(const char *src_path, const char *dest_path) {
     fclose(src);
     fclose(dest);
     return 0;
+}
+
+void get_timestamp(char *buffer, size_t size) {
+    time_t now = time(NULL);
+    struct tm *local = localtime(&now);
+    if (local == NULL) {
+        if (size > 0) {
+            buffer[0] = '\0';
+        }
+        return;
+    }
+    strftime(buffer, size, "%Y-%m-%d %H:%M", local);
 }
