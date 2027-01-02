@@ -93,3 +93,31 @@ int list_files(const char *dir_path) {
     closedir(dir);
     return 0;
 }
+
+int get_next_commit_number(void) {
+    DIR *dir = opendir(".lineage/commits");
+    if (dir == NULL) {
+        printf("Not a Lineage repository. Run 'lineage init' first.\n");
+        return -1;
+    }
+
+    int count = 0;
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != NULL) {
+        if (strcmp(entry->d_name, ".") == 0 ||
+            strcmp(entry->d_name, "..") == 0) {
+            continue;
+        }
+
+        char full_path[512];
+        snprintf(full_path, sizeof(full_path), ".lineage/commits/%s", entry->d_name);
+
+        struct stat info;
+        if (stat(full_path, &info) == 0 && S_ISDIR(info.st_mode)) {
+            count++;
+        }
+    }
+
+    closedir(dir);
+    return count + 1;
+}

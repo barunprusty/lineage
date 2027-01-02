@@ -16,4 +16,8 @@ void get_timestamp(char *buffer, size_t size);
  * Returns 0 on success, 1 on failure. */
 int list_files(const char *dir_path);
 
+/* Counts subfolders in .lineage/commits and returns count + 1.
+ * Returns -1 if .lineage/commits cannot be opened. */
+int get_next_commit_number(void);
+
 #endif
